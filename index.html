@@ -1,25 +1,31 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-    <title>Image Slider</title>
+    <title>Responsive Image Slider</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             text-align: center;
             background-color: lightblue;
             font-family: Arial;
+            margin: 0;
+            padding: 10px;
         }
 
         img {
             width: 350px;
             height: 450px;
+            max-width: 90%;
+            object-fit: cover;
             border-radius: 10px;
-            margin-left: 25px;
-            margin-bottom: 50px;
-            font-size: center;
-            /* border: 2px solid black; */
-            margin-top: -70px;
+            margin: 20px auto;
+            display: block;
+            margin-top: -80px;
         }
 
         #btn1,
@@ -28,7 +34,7 @@
             background-color: rgb(48, 241, 9);
             color: black;
             border-radius: 5px;
-
+            cursor: pointer;
         }
 
         .buttons {
@@ -37,8 +43,6 @@
             align-items: center;
             gap: 320px;
             margin: 0 auto;
-            /* border: 2px solid black; */
-
         }
 
         #btn1:hover,
@@ -56,8 +60,6 @@
             display: flex;
             margin-left: 40px;
             margin-top: 50px;
-            /* border: 2px solid black; */
-
         }
 
         #btn3 {
@@ -65,12 +67,86 @@
             background-color: rgb(48, 241, 9);
             color: black;
             border-radius: 5px;
+            cursor: pointer;
         }
 
         .s {
-        width: 250px;
+            width: 250px;
             margin-top: 50px;
-            /* border: 2px solid black; */
+            margin-left: 40px;
+        }
+
+        #inp {
+            width: 250px;
+            max-width: 100%;
+            height: 40px;
+            padding: 10px;
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 768px) {
+            img {
+                width: 300px;
+                height: 400px;
+            }
+
+            .buttons {
+                gap: 150px;
+            }
+
+            .nav {
+                margin-left: 10px;
+                margin-top: 20px;
+            }
+
+            .s {
+                margin-left: 10px;
+                margin-top: 30px;
+            }
+
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+
+            body {
+                padding: 10px;
+            }
+
+            img {
+                width: 280px;
+                height: 350px;
+                margin: 30px auto;
+            }
+
+            .buttons {
+                gap: 40px;
+                justify-content: center;
+            }
+
+            #btn1,
+            #btn2 {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .nav {
+                margin-left: 0;
+                margin-top: 20px;
+            }
+
+            #btn3 {
+                padding: 10px 20px;
+            }
+
+            .s {
+                width: 100%;
+                margin: 25px auto;
+            }
+
+            #inp {
+                width: 90%;
+            }
         }
 
 
@@ -120,7 +196,7 @@
             "https://content.jdmagicbox.com/v2/comp/nagaur/l4/9999p1582.1582.190911022249.f7l4/catalogue/kishan-das-ji-maharaj-ka-mandir-tankala-nagaur-temples-fBdgK7XNWx.jpg",
             "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_cRk0tbDxeghc9lDQgkB7n6NZt5-AjzqJ-X-yaabBVgXW1Xo-9-cI377e&s=10",
             "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDdXEZmu4GMNLK_ou_O9P6IjBbp6nb033PI6jcR5U3WUmdcoIToM6ZG6rW&s=10",
-            "https://media.istockphoto.com/id/2157073181/photo/smiling-woman-with-hands-on-face-in-bathroom.jpg?s=612x612&w=0&k=20&c=PloVUL3aiCzj1AJsFf9Q8yk4jnWkokGZXV4XJDsYMs8=",
+            "https://media.istockphoto.com/id/2157073181/photo/smiling-woman-with-hands-on-face-in-bathroom.jpg?s=612x612&w=0&k=20&c=PloVUL3aiCzj1AJsFf9Q8yk4jnWkokGZXV4XJDsYMs8="
 
         ];
 
@@ -137,7 +213,7 @@
         };
 
 
-        Button2.addEventListener("click", k );
+        Button2.addEventListener("click", k);
         function k() {
 
             if (count == imgArray.length - 1) {
@@ -152,29 +228,29 @@
         let btn = document.getElementById("btn3");
         btn.addEventListener("click", fun);
         function fun() {
+
             let r = Math.floor(Math.random() * 256);
             let g = Math.floor(Math.random() * 256);
             let b = Math.floor(Math.random() * 256);
 
             document.body.style.backgroundColor =
                 `rgb(${r}, ${g}, ${b})`;
-
         };
 
 
-        
         let inp = document.getElementById("inp");
         inp.addEventListener("keydown", key);
         function key(e) {
-          
-                let a = Math.floor(Math.random() * 256);
-                let b = Math.floor(Math.random() * 256);
-                let c = Math.floor(Math.random() * 256);
-                document.body.style.backgroundColor = `rgb(${a},${b},${c})`
-            }
+            let a = Math.floor(Math.random() * 256);
+            let b = Math.floor(Math.random() * 256);
+            let c = Math.floor(Math.random() * 256);
+
+            document.body.style.backgroundColor =
+                `rgb(${a},${b},${c})`;
+
+        }
+
         
-
-
     </script>
 
 </body>
