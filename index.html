@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Image Slider</title>
+
+    <style>
+        body {
+            text-align: center;
+            background-color: lightblue;
+            font-family: Arial;
+        }
+
+        img {
+            width: 350px;
+            height: 450px;
+            border-radius: 10px;
+            margin-left: 25px;
+            margin-bottom: 50px;
+            font-size: center;
+            /* border: 2px solid black; */
+            margin-top: -70px;
+        }
+
+        #btn1,
+        #btn2 {
+            padding: 10px 25px;
+            background-color: rgb(48, 241, 9);
+            color: black;
+            border-radius: 5px;
+
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 320px;
+            margin: 0 auto;
+            /* border: 2px solid black; */
+
+        }
+
+        #btn1:hover,
+        #btn2:hover,
+        #btn3:hover,
+        #inp:hover {
+            background-color: yellow;
+            color: black;
+            cursor: pointer;
+            box-shadow: 0px 0px 30px rgb(211, 4, 4);
+        }
+
+        .nav {
+            width: 85px;
+            display: flex;
+            margin-left: 40px;
+            margin-top: 50px;
+            /* border: 2px solid black; */
+
+        }
+
+        #btn3 {
+            padding: 10px 25px;
+            background-color: rgb(48, 241, 9);
+            color: black;
+            border-radius: 5px;
+        }
+
+        .s {
+        width: 250px;
+            margin-top: 50px;
+            /* border: 2px solid black; */
+        }
+
+
+    </style>
+
+</head>
+<body>
+
+    <div class="nav">
+        <button id="btn3">Main</button>
+    </div>
+
+    <div class="s">
+        <input type="text" id="inp" placeholder="Type here...">
+    </div>
+
+    <img id="image" src="" alt="Image">
+
+    <div class="buttons">
+        <button id="btn1">Previous</button>
+        <button id="btn2">Next</button>
+    </div>
+
+
+
+    <script>
+
+        let Image = document.getElementById("image");
+        let Button = document.getElementById("btn1");
+        let Button2 = document.getElementById("btn2");
+
+        console.log(Image);
+
+        let imgArray = [
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI4PGruPNBjZja7pPsfZ7mN0_rGOh309ROIKV1hDhZuiS3yDfwvOp09XBg&s=10",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEeq4iNlT7Yamdfa2mU3AEz_8LoFMxfAt95_B--HO84N3cixmv-EkU2LU&s=10",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKIePj2Ngm3WtOHUeIrkKz8AHel5xYaR0X3s-Bh-kzKWcgUdxZkXEIQbU&s=10",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBATvdam-IMdBBh0JICDPFrghnVFZua6sxo9DOw4qMlvNDQboELjHFv9xc&s=10",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTba363qKd6HDzeKok1Hd9L9exZYQYNVE7nlJwXEcNaqGmjT-1EdmnPz-zQ&s=10",
+            "https://media.istockphoto.com/id/1381637603/photo/mountain-landscape.jpg?s=612x612&w=0&k=20&c=w64j3fW8C96CfYo3kbi386rs_sHH_6BGe8lAAAFS-y4=",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT72fqmrcNNBG_wB-IRq4MFHSCHUVaZMqDfDdmGsMJwIfZusa3D9PWhRCs&s=10",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtQWj2D7_I7bV66R6_ngGGnCQ2U96kKgL_eOyKrTdTgg&s=10",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlco99Jv5FLlkwzewO3lBwLW-TKBFId7q4hCHjx8IBBGhrQSLTpGBbRr8&s=10",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuICVKcncw5DZ6KwkT8ICea64pKL1ly7GxtYyIlVTwiYlriv0ylD-IFpTw&s=10",
+            "https://images.meesho.com/images/products/800790043/e4sp3_512.webp?width=512&height=512&quality=75",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEiDmGBdumuPrmThj9sQgpfU4TgHH4fY1D97K60-kt0Pxe_lTi6znngJs&s=10",
+            "https://content.jdmagicbox.com/v2/comp/nagaur/l4/9999p1582.1582.190911022249.f7l4/catalogue/kishan-das-ji-maharaj-ka-mandir-tankala-nagaur-temples-fBdgK7XNWx.jpg",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_cRk0tbDxeghc9lDQgkB7n6NZt5-AjzqJ-X-yaabBVgXW1Xo-9-cI377e&s=10",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDdXEZmu4GMNLK_ou_O9P6IjBbp6nb033PI6jcR5U3WUmdcoIToM6ZG6rW&s=10",
+            "https://media.istockphoto.com/id/2157073181/photo/smiling-woman-with-hands-on-face-in-bathroom.jpg?s=612x612&w=0&k=20&c=PloVUL3aiCzj1AJsFf9Q8yk4jnWkokGZXV4XJDsYMs8=",
+
+        ];
+
+        var count = 0;
+        Image.src = imgArray[count];
+        Button.addEventListener("click", h);
+        function h() {
+
+            if (count <= 0) {
+                return;
+            }
+            count--;
+            Image.src = imgArray[count];
+        };
+
+
+        Button2.addEventListener("click", k );
+        function k() {
+
+            if (count == imgArray.length - 1) {
+                return;
+            }
+            count++;
+            console.log(count);
+            Image.src = imgArray[count];
+        };
+
+
+        let btn = document.getElementById("btn3");
+        btn.addEventListener("click", fun);
+        function fun() {
+            let r = Math.floor(Math.random() * 256);
+            let g = Math.floor(Math.random() * 256);
+            let b = Math.floor(Math.random() * 256);
+
+            document.body.style.backgroundColor =
+                `rgb(${r}, ${g}, ${b})`;
+
+        };
+
+
+        
+        let inp = document.getElementById("inp");
+        inp.addEventListener("keydown", key);
+        function key(e) {
+          
+                let a = Math.floor(Math.random() * 256);
+                let b = Math.floor(Math.random() * 256);
+                let c = Math.floor(Math.random() * 256);
+                document.body.style.backgroundColor = `rgb(${a},${b},${c})`
+            }
+        
+
+
+    </script>
+
+</body>
+</html>
